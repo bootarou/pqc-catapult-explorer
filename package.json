@@ -33,7 +33,7 @@
     "moment-timezone": "^0.5.35",
     "nem-sdk": "^1.6.8",
     "net": "^1.0.2",
-    "symbol-sdk": "github:bootarou/pqc-catapult-sdk-v2#feat-pqc",
+    "symbol-sdk": "github:bootarou/pqc-catapult-sdk-v2#df3d88807774049fcd855d5eff61a809953c9626",
     "tls": "^0.0.1",
     "url-parse": "^1.5.10",
     "vue": "^2.6.14",
