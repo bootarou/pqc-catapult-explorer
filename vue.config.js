@@ -27,6 +27,7 @@ module.exports = {
     },
     configureWebpack: {
         resolve: {
+            alias: process.env.PQC_EXPLORER_SDK_DIST ? { "symbol-sdk$": process.env.PQC_EXPLORER_SDK_DIST } : {},
             fallback: {
                 https: require.resolve('https-browserify'),
                 http: require.resolve('stream-http'),

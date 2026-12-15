@@ -60,6 +60,7 @@ class Constants {
 		[TransactionType.MOSAIC_METADATA]: 'Mosaic Metadata',
 		[TransactionType.NAMESPACE_METADATA]: 'Namespace Metadata',
 		[TransactionType.VRF_KEY_LINK]: 'VRF Key Link',
+		[TransactionType.VRF_KEY_RESERVATION]: 'iVRF Key Reservation',
 		[TransactionType.VOTING_KEY_LINK]: 'Voting Key Link',
 		[TransactionType.NODE_KEY_LINK]: 'Node Key Link'
 	}

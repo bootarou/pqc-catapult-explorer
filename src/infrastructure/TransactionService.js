@@ -256,7 +256,17 @@ class TransactionService {
 	 * @returns {object} readable TransactionBody object
 	 */
 	static formatTransactionBody = transactionBody => {
-		switch (transactionBody.type) {
+        switch (transactionBody.type) {
+        case TransactionType.VRF_KEY_RESERVATION:
+            return {
+                transactionType: transactionBody.type,
+                nextVrfRoot: transactionBody.nextRoot,
+                previousVrfRoot: transactionBody.previousRoot,
+                vrfActivationHeight: transactionBody.previousActivationHeight.toString(),
+                previousNextVrfRoot: /^0+$/.test(transactionBody.previousNextRoot) ? undefined : transactionBody.previousNextRoot,
+                previousNextVrfActivationHeight: transactionBody.previousNextActivationHeight.toString() === '0'
+                    ? undefined : transactionBody.previousNextActivationHeight.toString()
+            };
 		case TransactionType.TRANSFER:
 			return {
 				transactionType: transactionBody.type,
@@ -734,8 +744,10 @@ class TransactionService {
 			return CreateTransaction.namespaceMetadata(transactionObj);
 		case TransactionType.VOTING_KEY_LINK:
 			return CreateTransaction.votingKeyLink(transactionObj);
-		case TransactionType.VRF_KEY_LINK:
-			return CreateTransaction.vrfKeyLink(transactionObj);
+        case TransactionType.VRF_KEY_RESERVATION:
+            return { ...transactionObj, transactionBody: this.formatTransactionBody(transactionDTO) };
+        case TransactionType.VRF_KEY_LINK:
+            return CreateTransaction.vrfKeyLink(transactionObj);
 		case TransactionType.NODE_KEY_LINK:
 			return CreateTransaction.nodeKeyLink(transactionObj);
 		case TransactionType.ACCOUNT_KEY_LINK:

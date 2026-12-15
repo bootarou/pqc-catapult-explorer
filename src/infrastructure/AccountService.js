@@ -575,6 +575,9 @@ class AccountService {
 		node:
 			supplementalPublicKeys.node?.publicKey || Constants.Message.UNAVAILABLE,
 		vrf: supplementalPublicKeys.vrf?.publicKey || Constants.Message.UNAVAILABLE,
+		vrfActivationHeight: supplementalPublicKeys.vrfActivationHeight?.toString(),
+		nextVrfRoot: supplementalPublicKeys.nextVrf?.publicKey,
+		nextVrfActivationHeight: supplementalPublicKeys.nextVrfActivationHeight?.toString(),
 		voting: supplementalPublicKeys.voting || []
 	});
 

@@ -124,7 +124,10 @@
 				"fields": [
 					"linkedAddress",
 					"nodeAddress",
-					"vrfAddress"
+					"vrfAddress",
+					"vrfActivationHeight",
+					"nextVrfRoot",
+					"nextVrfActivationHeight"
 				]
 			},
 			{

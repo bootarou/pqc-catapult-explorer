@@ -93,6 +93,7 @@ export default {
 				return this.IconLock;
 			case TransactionType.ACCOUNT_KEY_LINK:
 			case TransactionType.VOTING_KEY_LINK:
+			case TransactionType.VRF_KEY_RESERVATION:
 			case TransactionType.VRF_KEY_LINK:
 			case TransactionType.NODE_KEY_LINK:
 				return this.IconLink;
